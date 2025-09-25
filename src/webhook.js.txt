@@ -1,0 +1,25 @@
+import crypto from 'crypto';
+import express from 'express';
+import { broadcast } from './websocket.js';
+
+export function createWebhookRouter(env) {
+  const router = express.Router();
+
+  router.post('/', (req, res) => {
+    const { type, data } = req.body;
+
+    // Validação simples: só aceita mensagem WhatsApp do canal configurado
+    if (type === 'message.received' && data?.channel === env.WHATSAPP_CHANNEL_KEY) {
+      broadcast({
+        from: data.from,
+        text: data.text,
+        lead_id: data.lead_id
+      });
+      res.send('Mensagem recebida e transmitida!');
+    } else {
+      res.status(400).send('Evento não suportado ou canal incorreto.');
+    }
+  });
+
+  return router;
+}

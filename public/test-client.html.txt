@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebSocket Test Client</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h2>Test Client WS</h2>
+  <div id="connStatus">Status: Conectando...</div>
+  <div id="toastContainer"></div>
+  <script src="client.js"></script>
+</body>
+</html>

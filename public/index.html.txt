@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kommo Notifier</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Kommo WhatsApp Notifier</h1>
+  <div id="connStatus">Status: Conectando...</div>
+  <div id="toastContainer"></div>
+  <script src="client.js"></script>
+</body>
+</html>

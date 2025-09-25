@@ -1,0 +1,2 @@
+// Script para uso embutido, opcional
+// Exemplo de como conectar e exibir notificações em sites externos

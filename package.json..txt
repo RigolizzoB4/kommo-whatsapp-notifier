@@ -1,0 +1,16 @@
+{
+  "name": "kommo-whatsapp-notifier",
+  "version": "1.0.0",
+  "description": "Notificador em tempo real (Kommo CRM + WhatsApp Lite) via webhook + WebSocket + toasts embutíveis",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "ws": "^8.13.0"
+  }
+}

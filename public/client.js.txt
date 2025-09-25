@@ -1,0 +1,18 @@
+const statusEl = document.getElementById('connStatus');
+const container = document.getElementById('toastContainer');
+
+function showToast(msg) {
+  const div = document.createElement('div');
+  div.className = 'toast';
+  div.textContent = msg;
+  container.appendChild(div);
+  setTimeout(() => div.remove(), 5000);
+}
+
+const ws = new WebSocket(`ws://${location.host}/ws`);
+ws.onopen = () => statusEl.textContent = 'Status: Conectado!';
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  if (data.text) showToast(`${data.from}: ${data.text}`);
+};
+ws.onclose = () => statusEl.textContent = 'Status: Desconectado!';
